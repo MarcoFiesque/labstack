@@ -1,0 +1,30 @@
+stages:
+  - lint
+  - test
+  - build
+
+image: python:3.12
+
+lint:
+  stage: lint
+  script:
+    - echo "Running linting..."
+    - pip install flake8 # Install flake8 for linting
+    - flake8 backend/app # Lint the backend application code
+
+test:
+  stage: test
+  image: python:3.12
+  script:
+    - echo "Running tests..."
+    - pip install -r backend/requirements.txt # Install dependencies
+    - pytest backend/tests # Run tests located in backend/tests
+
+build:
+  stage: build
+  image: docker:24
+  services:
+    - docker:dind
+  script:
+    - echo "Building Docker image..."
+    - docker build -t 

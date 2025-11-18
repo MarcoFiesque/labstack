@@ -29,7 +29,9 @@ def create_vm(vm: schemas.VMCreate, tenant_id: int, db: Session = Depends(get_db
 
 
 @app.put("/vms/{vm_id}", response_model=schemas.VM)
-def update_vm(vm_id: int, vm: schemas.VMUpdate, tenant_id: int, db: Session = Depends(get_db)):
+def update_vm(
+    vm_id: int, vm: schemas.VMUpdate, tenant_id: int, db: Session = Depends(get_db)
+):
     return crud.update_vm(db=db, vm_id=vm_id, vm=vm, tenant_id=tenant_id)
 
 

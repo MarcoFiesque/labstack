@@ -17,7 +17,6 @@ install_dependencies:
   image: python:3.12
   script:
     - echo "Installing dependencies..."
-    - python --version
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip

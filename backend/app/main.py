@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session, sessionmaker, declarative_base
 from sqlalchemy import create_engine, Column, Integer, String
 
 # Configuration DB simple
-SQLALCHEMY_DATABASE_URL = "sqlite:///./labstack.db"
+SQLALCHEMY_DATABASE_URL = "sqlite:///./labspark.db"
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()

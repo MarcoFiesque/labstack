@@ -1,4 +1,4 @@
-# labstack/.gitignore
+# labspark/.gitignore
 
 # === Environnements virtuels Python ===
 __pycache__/

@@ -8,7 +8,7 @@ variables:
 
 stages:
   - install
-  # - lint
+  - lint
   - test
   - build
 
@@ -37,15 +37,15 @@ install_dependencies:
 #     - black backend/app
 #     - git diff --exit-code || (echo "Code was reformatted. Please check changes." && exit 1)
 
-# lint:
-#   stage: lint
-#   image: python:3.12
-#   script:
-#     - echo "Running linting..."
-#     - source venv/bin/activate
-#     - flake8 backend/app
-  # needs:
-  #   - format
+lint:
+  stage: lint
+  image: python:3.12
+  script:
+    - echo "Running linting..."
+    - source venv/bin/activate
+    - flake8 backend/app
+  needs:
+    - format
 
 test:
   stage: test
@@ -53,3 +53,16 @@ test:
   script:
     - source venv/bin/activate
     - pytest backend/tests/ -v
+
+build_docker_image:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - echo "Building Docker image..."
+    # https://gitlab.com/marco.fiesque/labspark/
+    - docker build -t registry.gitlab.com/marco.fiesque/labspark/labspark-img:latest -f docker/dockerfile .
+    - docker push registry.gitlab.com/marco.fiesque/labspark/labspark-img:latest
+  after_script:
+    - docker images

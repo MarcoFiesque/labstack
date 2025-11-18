@@ -55,8 +55,8 @@ test:
 build_docker_image:
   stage: build
   image: docker:latest
-  # services:
-  #   - docker:dind
+  services:
+    - docker:dind
   script:
     - echo "Building Docker image..."
     # https://gitlab.com/marco.fiesque/labspark/

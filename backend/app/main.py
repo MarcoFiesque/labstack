@@ -9,6 +9,7 @@ engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
+
 # Models inline
 class VM(Base):
     __tablename__ = "vms"
@@ -18,9 +19,11 @@ class VM(Base):
     cpu = Column(Integer)
     ram = Column(Integer)
 
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="labSpark Multi-Tenant")
+
 
 # Dependency pour session DB
 def get_db():
@@ -30,9 +33,11 @@ def get_db():
     finally:
         db.close()
 
+
 # CRUD functions inline
 def get_vms(db: Session, tenant_id: int):
     return db.query(VM).filter(VM.tenant_id == tenant_id).all()
+
 
 def create_vm(db: Session, name: str, cpu: int, ram: int, tenant_id: int):
     db_vm = VM(name=name, cpu=cpu, ram=ram, tenant_id=tenant_id)
@@ -41,14 +46,19 @@ def create_vm(db: Session, name: str, cpu: int, ram: int, tenant_id: int):
     db.refresh(db_vm)
     return db_vm
 
+
 # Routes simplifiées
 @app.get("/vms")
 def read_vms(tenant_id: int, db: Session = Depends(get_db)):
     return get_vms(db, tenant_id=tenant_id)
 
+
 @app.post("/vms")
-def create_vm_route(name: str, cpu: int, ram: int, tenant_id: int, db: Session = Depends(get_db)):
+def create_vm_route(
+    name: str, cpu: int, ram: int, tenant_id: int, db: Session = Depends(get_db)
+):
     return create_vm(db, name, cpu, ram, tenant_id)
+
 
 @app.delete("/vms/{vm_id}")
 def delete_vm(vm_id: int, tenant_id: int, db: Session = Depends(get_db)):

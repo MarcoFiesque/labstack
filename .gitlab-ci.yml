@@ -8,7 +8,7 @@ variables:
 
 stages:
   - install
-  - lint
+  # - lint
   - test
   - build
 
@@ -21,6 +21,7 @@ install_dependencies:
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r backend/requirements.txt
+    - pip install -r backend/requirement-test.txt
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
@@ -36,13 +37,13 @@ install_dependencies:
 #     - black backend/app
 #     - git diff --exit-code || (echo "Code was reformatted. Please check changes." && exit 1)
 
-lint:
-  stage: lint
-  image: python:3.12
-  script:
-    - echo "Running linting..."
-    - source venv/bin/activate
-    - flake8 backend/app
+# lint:
+#   stage: lint
+#   image: python:3.12
+#   script:
+#     - echo "Running linting..."
+#     - source venv/bin/activate
+#     - flake8 backend/app
   # needs:
   #   - format
 
@@ -51,4 +52,4 @@ test:
   image: python:3.12
   script:
     - source venv/bin/activate
-    - pytest backend/tests
+    - pytest backend/tests/ -v

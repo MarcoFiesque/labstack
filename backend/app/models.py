@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, orm
-from sqlalchemy.ext.declarative import declarative_base
+
 
 
 Base = orm.declarative_base()

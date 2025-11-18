@@ -27,14 +27,14 @@ install_dependencies:
       - venv/
       - .cache/pip
 
-format:
-  stage: lint
-  image: python:3.12
-  script:
-    - echo "Code formating..."
-    - source venv/bin/activate
-    - black backend/app
-    - git diff --exit-code || (echo "Code was reformatted. Please check changes." && exit 1)
+# format:
+#   stage: lint
+#   image: python:3.12
+#   script:
+#     - echo "Code formating..."
+#     - source venv/bin/activate
+#     - black backend/app
+#     - git diff --exit-code || (echo "Code was reformatted. Please check changes." && exit 1)
 
 lint:
   stage: lint

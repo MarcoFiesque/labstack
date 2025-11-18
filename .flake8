@@ -1,4 +1,4 @@
 # .flake8
 [flake8]
-max-line-length = 88  # Standard Black
-extend-ignore = E203, W503  # Règles incompatibles avec Black
+max-line-length = 88
+extend-ignore = E203, W503

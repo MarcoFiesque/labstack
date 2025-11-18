@@ -44,8 +44,6 @@ lint:
     - echo "Running linting..."
     - source venv/bin/activate
     - flake8 backend/app
-  needs:
-    - format
 
 test:
   stage: test

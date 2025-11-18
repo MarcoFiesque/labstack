@@ -12,6 +12,13 @@ stages:
 
 image: python:3.12
 
+format:
+  stage: .pre
+  script:
+    - echo "Running code formatter..."
+    - pip install black # Install black for code formatting
+    - black --check backend/app # Check formatting for the backend application code
+
 lint:
   stage: lint
   script:

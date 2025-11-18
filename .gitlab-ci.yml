@@ -1,49 +1,48 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
-# Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
-# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
-# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
-stages:
-- lint
-- test
-- build
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .cache/pip
+    - venv/
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
-image: python:3.12
+stages:
+  - install
+  - lint
+  - test
+  - build
+
+install_dependencies:
+  stage: install
+  image: python:3.12
+  script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r backend/requirements.txt
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - venv/
+      - .cache/pip
 
 format:
-  stage: .pre
+  stage: lint
+  image: python:3.12
   script:
-    - echo "Running code formatter..."
-    - pip install black # Install black for code formatting
-    - black --check backend/app # Check formatting for the backend application code
+    - source venv/bin/activate
+    - black --check backend/app
 
 lint:
   stage: lint
+  image: python:3.12
   script:
-    - echo "Running linting..."
-    - pip install flake8 # Install flake8 for linting
-    - flake8 backend/app # Lint the backend application code  
+    - source venv/bin/activate
+    - flake8 backend/app
 
 test:
   stage: test
+  image: python:3.12
   script:
-    - echo "Running tests..."
-    - pip install -r backend/requirements.txt # Install dependencies
-    - pytest backend/tests # Run tests located in backend/tests
-
-build:
-  stage: build
-  image: docker:24
-  services:
-    - docker:dind
-  script:
-    - echo "Building Docker image..."
-    - docker build -t registry.gitlab.com/marco.fiesque/labstack/labspark:latest ./docker
-    - docker push registry.gitlab.com/marco.fiesque/labstack/labspark:latest
-
-# secret_detection:
-#   stage: secret-detection
-# include:
-# - template: Security/Secret-Detection.gitlab-ci.yml
+    - source venv/bin/activate
+    - pytest backend/tests

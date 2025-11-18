@@ -1,7 +1,6 @@
 from sqlalchemy import Column, Integer, String, orm
 
 
-
 Base = orm.declarative_base()
 
 

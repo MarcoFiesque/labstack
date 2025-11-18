@@ -16,6 +16,8 @@ install_dependencies:
   stage: install
   image: python:3.12
   script:
+    - echo "Installing dependencies..."
+    - python --version
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
@@ -30,6 +32,7 @@ format:
   stage: lint
   image: python:3.12
   script:
+    - echo "Code formating..."
     - source venv/bin/activate
     - black --check backend/app
 
@@ -37,6 +40,7 @@ lint:
   stage: lint
   image: python:3.12
   script:
+    - echo "Running linting..."
     - source venv/bin/activate
     - flake8 backend/app
 

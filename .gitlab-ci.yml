@@ -51,4 +51,4 @@ test:
   image: python:3.12
   script:
     - source venv/bin/activate
-    - pytest backend/tests/test_crud.py
+    - pytest backend/tests

@@ -33,7 +33,8 @@ format:
   script:
     - echo "Code formating..."
     - source venv/bin/activate
-    - black --check backend/app
+    - black backend/app
+    - git diff --exit-code || (echo "Code was reformatted. Please check changes." && exit 1)
 
 lint:
   stage: lint

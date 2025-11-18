@@ -1,8 +1,8 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, orm
 from sqlalchemy.ext.declarative import declarative_base
 
 
-Base = sqlalchemy.orm.declarative_base()
+Base = orm.declarative_base()
 
 
 class VM(Base):

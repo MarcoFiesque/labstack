@@ -60,7 +60,7 @@ build_docker_image:
   script:
     - echo "Building Docker image..."
     # https://gitlab.com/marco.fiesque/labspark/
-    - docker build -t registry.gitlab.com/marco.fiesque/labspark/labspark-img:latest -f docker/dockerfile .
+    - docker build -t registry.gitlab.com/marco.fiesque/labspark/labspark-img:latest -f docker/Dockerfile .
     - docker push registry.gitlab.com/marco.fiesque/labspark/labspark-img:latest
   after_script:
     - docker images
